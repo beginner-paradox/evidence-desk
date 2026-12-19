@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>the crime scene</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="room" class="view active">
+      <p class="banner">CLick on the drawer to examine clues</p>
+      <div class="scene" id="scene">
+        <img
+          src="images/scene.png"
+          alt="A crime scene with a wooden chestof drawers by the window"
+        />
+        <button
+          class="hotspot"
+          id="drawer-hotspot"
+          aria-label="Examine the drawer"
+        ></button>
+      </div>
+    </div>
+    <div id="desk-view" class="view">
+      <p class="banner">Use the arrow keys to move the magnifying glass</p>
+      <button class="back" id="back">Back to the room</button>
+      <p class="counter">Clues found : <span id="count">0</span>/5</p>
+      <div class="stage">
+        <div class="clue"><p id="clue-text"></p></div>
+        <div class="desk">
+          <div
+            class="object"
+            id="letter"
+            data-clue="Evidence A: write your first clue here."
+          >
+            letter
+          </div>
+          <div
+            class="object"
+            id="photo"
+            data-clue="Evidence B: write your second clue here."
+          >
+            photo
+          </div>
+          <div
+            class="object"
+            id="map"
+            data-clue="Evidence C: write your third clue here."
+          >
+            map
+          </div>
+          <div
+            class="object"
+            id="list"
+            data-clue="Evidence D: write your fourth clue here."
+          >
+            list
+          </div>
+          <div
+            class="object"
+            id="song"
+            data-clue="Evidence E: write your fifth clue here."
+          >
+            song
+          </div>
+          <div class="magnifying-glass"></div>
+        </div>
+      </div>
+      <div class="stamp" id="stamp">Case closed</div>
+    </div>
+     <script src="script.js"></script>
+  </body>
+</html>
