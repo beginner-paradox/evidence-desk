@@ -151,7 +151,10 @@ body {
 }
 
 .clue.has-papers #clue-text,
-.clue.has-maps #clue-text { display: none; }
+.clue.has-maps #clue-text,
+.clue.has-photos #clue-text,
+.clue.has-diary #clue-text,
+.clue.has-song #clue-text { display: none; }
 
 .papers {
     position: absolute;
@@ -388,10 +391,6 @@ body {
     display: block;
 }
 
-.clue.clue.has-photos #clue-text{
-    display: none;
-}
-
 .photo-frame{
     position: absolute;
     width: 94px;
@@ -410,4 +409,45 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.diary {
+    position: absolute;
+    inset: 8px;
+    display: none;
+    place-items: start center;
+    pointer-events: none;
+}
+
+.clue.has-diary .diary {
+    display: grid;
+}
+
+.diary img {
+    display: block;
+    max-width: 75%;
+    max-height: 75%;
+    object-fit: contain;
+}
+
+.song-tray {
+    position: absolute;
+    inset: 8px;
+    display: none;
+    place-items: center;
+    pointer-events: none;
+}
+
+.clue.has-song .song-tray {
+    display: grid;
+}
+
+.song-recorder { margin: 0; }
+
+.song-recorder img {
+    display: block;
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    transform: rotate(-8deg);
 }

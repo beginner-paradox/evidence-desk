@@ -56,6 +56,9 @@ const clueDrawer = document.querySelector(".clue");
 const paperTray = document.getElementById("papers");
 const photoTray = document.getElementById("photos");
 const photoFrames = photoTray.querySelectorAll(".photo-frame");
+const diaryTray = document.getElementById("diary");
+const songTray = document.getElementById("song-tray");
+const songAudio = new Audio("drum_beat.mp3");
 const paperNotes = paperTray.querySelectorAll(".paper");
 const mapTray = document.getElementById("maps");
 const count = document.getElementById("count");
@@ -70,14 +73,30 @@ function setDrawerContents(itemId) {
     const showPapers = itemId === "letter";
     const showMaps = itemId === "map";
     const showPhotos = itemId === "photo";
+    const showDiary = itemId === "list";
+    const showSong = itemId === "song";
 
     clueDrawer.classList.toggle("has-papers", showPapers);
     clueDrawer.classList.toggle("has-maps", showMaps);
     clueDrawer.classList.toggle("has-photos", showPhotos);
+    clueDrawer.classList.toggle("has-diary", showDiary);
+    clueDrawer.classList.toggle("has-song", showSong);
 
     paperTray.setAttribute("aria-hidden", String(!showPapers));
     mapTray.setAttribute("aria-hidden", String(!showMaps));
     photoTray.setAttribute("aria-hidden", String(!showPhotos));
+    diaryTray.setAttribute("aria-hidden", String(!showDiary));
+    songTray.setAttribute("aria-hidden", String(!showSong));
+
+    if (showSong) {
+        songAudio.currentTime = 0;
+        songAudio.play().catch(error => {
+            console.error("Could not play drum_beat.mp3:", error);
+        });
+    } else {
+        songAudio.pause();
+        songAudio.currentTime = 0;
+    }
 
     if (showPapers) {
         const positions = [];
