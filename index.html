@@ -22,14 +22,55 @@
       </div>
     </div>
     <div id="desk-view" class="view">
-      <p class="banner">Use the arrow keys to move the magnifying glass</p>
+      <p class="banner bottom">
+        Arrow keys move the glass; Enter pulls out the drawer to inspect an item.
+      </p>
       <button class="back" id="back">Back to the room</button>
       <p class="counter">Clues found : <span id="count">0</span>/5</p>
       <div class="stage">
-        <div class="clue"><p id="clue-text"></p></div>
+        <div class="clue">
+          <div class="pull"></div>
+          <p id="clue-text"></p>
+          <div class="papers" id="papers" aria-hidden="true">
+            <p class="paper">Meet me by the east window at 8.</p>
+            <p class="paper">The study key was missing.</p>
+            <p class="paper">Train ticket: 8:40 PM.</p>
+            <p class="paper">Do not trust the clock.</p>
+          </div>
+          <div class="maps" id="maps" aria-hidden="true">
+            <article class="map-card">
+              <svg viewBox="0 0 100 74" aria-hidden="true">
+                <path class="map-water" d="M8 58C24 46 28 17 45 21s20 28 46-8" />
+                <path class="map-road" d="M7 15 26 31 42 27 60 51 91 45" />
+                <path class="map-route" d="M12 61 34 47 51 48 72 26 89 18" />
+                <circle class="map-marker" cx="72" cy="26" r="4" />
+              </svg>
+              <span>Canal route</span>
+            </article>
+            <article class="map-card">
+              <svg viewBox="0 0 100 74" aria-hidden="true">
+                <path class="map-water" d="M8 10C29 20 24 44 45 43s29-20 47 19" />
+                <path class="map-road" d="M12 64 28 48 31 20 57 11 86 18" />
+                <path class="map-route" d="M14 60 32 43 51 45 69 34 87 22" />
+                <circle class="map-marker" cx="32" cy="43" r="4" />
+              </svg>
+              <span>Old Town</span>
+            </article>
+            <article class="map-card">
+              <svg viewBox="0 0 100 74" aria-hidden="true">
+                <path class="map-water" d="M10 53 24 42 37 47 51 24 66 29 89 11" />
+                <path class="map-road" d="M9 17 30 25 48 17 66 49 90 58" />
+                <path class="map-route" d="M12 61 31 48 48 50 64 34 87 30" />
+                <circle class="map-marker" cx="64" cy="34" r="4" />
+              </svg>
+              <span>East district</span>
+            </article>
+          </div>
+        </div>
         <div class="desk">
           <div
             class="object"
+            data-tag="1"
             id="letter"
             data-clue="Evidence A: write your first clue here."
           >
@@ -37,6 +78,7 @@
           </div>
           <div
             class="object"
+            data-tag="2"
             id="photo"
             data-clue="Evidence B: write your second clue here."
           >
@@ -44,6 +86,7 @@
           </div>
           <div
             class="object"
+            data-tag="3"
             id="map"
             data-clue="Evidence C: write your third clue here."
           >
@@ -51,6 +94,7 @@
           </div>
           <div
             class="object"
+            data-tag="4"
             id="list"
             data-clue="Evidence D: write your fourth clue here."
           >
@@ -58,6 +102,7 @@
           </div>
           <div
             class="object"
+            data-tag="5"
             id="song"
             data-clue="Evidence E: write your fifth clue here."
           >
@@ -68,6 +113,6 @@
       </div>
       <div class="stamp" id="stamp">Case closed</div>
     </div>
-     <script src="script.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>
