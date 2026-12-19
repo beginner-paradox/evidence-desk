@@ -54,6 +54,8 @@ const stage = document.querySelector(".stage");
 const clueText = document.getElementById("clue-text");
 const clueDrawer = document.querySelector(".clue");
 const paperTray = document.getElementById("papers");
+const photoTray = document.getElementById("photos");
+const photoFrames = photoTray.querySelectorAll(".photo-frame");
 const paperNotes = paperTray.querySelectorAll(".paper");
 const mapTray = document.getElementById("maps");
 const count = document.getElementById("count");
@@ -67,35 +69,60 @@ const found = new Set();
 function setDrawerContents(itemId) {
     const showPapers = itemId === "letter";
     const showMaps = itemId === "map";
+    const showPhotos = itemId === "photo";
 
     clueDrawer.classList.toggle("has-papers", showPapers);
     clueDrawer.classList.toggle("has-maps", showMaps);
+    clueDrawer.classList.toggle("has-photos", showPhotos);
+
     paperTray.setAttribute("aria-hidden", String(!showPapers));
     mapTray.setAttribute("aria-hidden", String(!showMaps));
+    photoTray.setAttribute("aria-hidden", String(!showPhotos));
 
-    if (!showPapers) return;
+    if (showPapers) {
+        const positions = [];
 
-    const positions = [];
-    for (const paper of paperNotes) {
-        const maxLeft = clueDrawer.clientWidth - paper.offsetWidth - 16;
-        const maxTop = clueDrawer.clientHeight - paper.offsetHeight - 16;
-        let left;
-        let top;
-        let attempts = 0;
+        for (const paper of paperNotes) {
+            const maxLeft = clueDrawer.clientWidth - paper.offsetWidth - 16;
+            const maxTop = clueDrawer.clientHeight - paper.offsetHeight - 16;
+            let left;
+            let top;
+            let attempts = 0;
 
-        do {
-            left = 8 + Math.random() * Math.max(0, maxLeft - 8);
-            top = 8 + Math.random() * Math.max(0, maxTop - 8);
-            attempts += 1;
-        } while (
-            positions.some(position => Math.hypot(position.left - left, position.top - top) < 70) &&
-            attempts < 20
-        );
+            do {
+                left = 8 + Math.random() * Math.max(0, maxLeft - 8);
+                top = 8 + Math.random() * Math.max(0, maxTop - 8);
+                attempts += 1;
+            } while (
+                positions.some(position =>
+                    Math.hypot(position.left - left, position.top - top) < 70
+                ) && attempts < 20
+            );
 
-        paper.style.left = left + "px";
-        paper.style.top = top + "px";
-        paper.style.setProperty("--rotation", (Math.random() * 14 - 7) + "deg");
-        positions.push({ left, top });
+            paper.style.left = left + "px";
+            paper.style.top = top + "px";
+            paper.style.setProperty(
+                "--rotation",
+                (Math.random() * 14 - 7) + "deg"
+            );
+            positions.push({ left, top });
+        }
+    }
+
+    if (showPhotos) {
+        for (const frame of photoFrames) {
+            const maxLeft = photoTray.clientWidth - frame.offsetWidth - 16;
+            const maxTop = photoTray.clientHeight - frame.offsetHeight - 24;
+
+            frame.style.left =
+                (8 + Math.random() * Math.max(0, maxLeft - 8)) + "px";
+            frame.style.top =
+                (8 + Math.random() * Math.max(0, maxTop - 8)) + "px";
+            frame.style.setProperty(
+                "--rotation",
+                (Math.random() * 24 - 12) + "deg"
+            );
+        }
     }
 }
 

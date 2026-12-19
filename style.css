@@ -135,7 +135,7 @@ body {
     padding: 20px;
     background:
         linear-gradient(rgba(216, 191, 138, 0.55), rgba(216, 191, 138, 0.55)),
-        url("images/image.png") center / cover no-repeat;
+        url("images/desk-bg.png") center / cover no-repeat;
     border: 3px solid #8a6a35;
     color: #3b2a1e;
     z-index: 2;
@@ -375,4 +375,39 @@ body {
     border-radius: 7px;
     background: linear-gradient(to bottom, #f6e3a0, #d4a72c 45%, #8a6a12);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.photos{
+    position: absolute;
+    inset: 0;
+    display: none;
+    pointer-events: none;
+}
+
+.clue.has-photos .photos{
+    display: block;
+}
+
+.clue.clue.has-photos #clue-text{
+    display: none;
+}
+
+.photo-frame{
+    position: absolute;
+    width: 94px;
+    height: 108px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 7px;
+    background: #f3e7c7;
+    border: 1px solid #8a6a35;
+    box-shadow: 1px 3px 6px rgba(0,0,0,0.4);
+    transform: rotate(var(--rotation,0deg));
+}
+
+.photo-frame img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
